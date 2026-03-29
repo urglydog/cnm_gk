@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Thêm vé</h2>
+    <a href="/">Quay về trang chủ</a>
+    <form action="/add" method="post" enctype="multipart/form-data">
+        <div><label for="">ID</label><input name="ticketId" type="text" required></div>
+        <div><label for="">Tên sự kiến</label><input name="evenName" type="text" required></div>
+        <div><label for="">Ngày diễn ra</label><input name="evenDate" type="date" required></div>
+        <div><label for="">Số lượng vé</label><input name="quantity" type="number" required></div>
+        <div><label for="">Giá</label><input name="price" type="number" step="0.01" required></div>
+        <div><label for="">Loại vé</label>
+        <select name="category id="">
+            <option value="Nomal">Nomal</option>
+            <option value="VIP">VIP</option>
+            <option value="VVIP">VVIP</option>
+        </select>
+        </div>
+        <div><label for="">Hình ảnh</label><input name="img" type="file" accept="image/*" required></div>
+        <button type="submit">Lưu vé</button>
+    </form>
+
+</body>
+</html>

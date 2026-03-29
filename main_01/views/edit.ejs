@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Sửa vé</h2>
+    <a href="/">Quay về trang chủ</a>
+    <form action="/edit/<%= ticket.ticketId%>" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="oldimg" value="<%= ticket.img%>">
+        <div><label for="">ID</label><input name="ticketId" type="text" readonly value="<%= ticket.ticketId%>"></div>
+        <div><label for="">Tên sự kiến</label><input name="evenName" type="text" required value="<%= ticket.evenName%>"></div>
+        <div><label for="">Ngày diễn ra</label><input name="evenDate" type="date" required value="<%= ticket.evenDate%>"></div>
+        <div><label for="">Số lượng vé</label><input name="quantity" type="number" required value="<%= ticket.quantity%>"></div>
+        <div><label for="">Giá</label><input name="price" type="number" step="0.01" required value="<%= ticket.price%>"></div>
+        <div><label for="">Loại vé</label>
+            <select name="category" id="">
+            <option value="Nomal" <%= ticket.category=== 'Nomal' ? 'selected': ''%>>Nomal</option>
+                <option value="VIP" <%= ticket.category=== 'VIP' ? 'selected': ''%>>VIP</option>
+                <option value="VVIP" <%= ticket.category=== 'VVIP' ? 'selected': ''%>>VVIP</option>
+            </select>
+        </div>
+        <div>
+            <label for="">Hình hiện tại:</label>
+            <img src="<%= ticket.img%>" width="100" alt=""> <br>
+
+            <label for="">Hình ảnh mới</label>
+            <input name="img" type="file" accept="image/*"  ></div>
+        <button type="submit">Cập nhật vé</button>
+    </form>
+
+</body>
+
+</html>

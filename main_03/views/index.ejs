@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/" method="get">
+        <input type="text"
+        name="search"
+        placeholder="tìm kiếm"
+        value="<%= typeof search !== 'undefined' ? search : '' %>"
+        >
+        <button type="submit">Tìm kiếm</button>
+    </form>
+    <a href="/add">Thêm item</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Img</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Tổng tiền</th>
+                <th>Giảm giá</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if(items.length > 0) {%>
+                <% items.forEach(function(item){%>
+                    <tr>
+                        <td><%= item.id%></td>
+                        <td><%= item.name%></td>
+                        <td><img src="<%= item.img%>" width="100" alt=""></td>
+                        <td><%= item.status%></td>
+                        <td><%= Number(item.price)%></td>
+                        <td><%= Number(item.quantity)%></td>
+                        <td><%= Number(item.price*item.quantity)%></td>
+                        <td><%= (item.price*item.quantity)> 200000 ? 'Giảm giá với số tiền:' + Number(item.price*item.quantity)*0.1 :'Không giảm giá'%></td>
+                        <td>
+                            <a href="/edit/<%= item.id%>">Sửa</a>
+                            <form action="/delete/<%= item.id%>" method="post" style="display: inline;" onsubmit="return confirm('Bạn có chắc muốn xóa item này')">
+                                <button type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <%});%>
+                    <%} else {%>
+                        <tr>
+                            <td colspan="9">K có vé nào</td>
+                        </tr>
+                        <%}%>
+        </tbody>
+    </table>
+</body>
+</html>

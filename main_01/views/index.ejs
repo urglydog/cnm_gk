@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/add">Thêm vé</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sự kiện</th>
+                <th>Ngày diễn ta</th>
+                <th>Hình ảnh</th>
+                <th>Số lượng vé</th>
+                <th>Giá</th>
+                <th>Loại vé</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+<tbody>
+    <% if(tickets.length> 0) { %>
+        <% tickets.forEach(function(ticket){ %>
+            <tr>
+                <td>
+                    <%= ticket.ticketId %>
+                </td>
+                <td>
+                    <%= ticket.evenName %>
+                </td>
+                <td>
+                    <%= new Date(ticket.evenDate).toLocaleDateString('vi-VN') %>
+                </td>
+                <td>
+                    <% if(ticket.img) { %>
+                        <img src="<%= ticket.img %>" width="80" alt="Thumb">
+                        <% } else { %>
+                            <span>No image</span>
+                            <% } %>
+                </td>
+                <td>
+                    <%= ticket.quantity %>
+                </td>
+                <td>
+                    <%= ticket.price.toLocaleString('vi-VN') %> đ
+                </td>
+                <td>
+                    <%= ticket.category %>
+                </td>
+                <td>
+                    <a href="/edit/<%= ticket.ticketId %>">Sửa</a>
+                    <form action="/delete/<%= ticket.ticketId %>" method="post" style="display: inline;"
+                        onsubmit="return confirm('Xóa vé này?')">
+                        <button type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="8" style="text-align: center;">Không có vé nào.</td>
+                    </tr>
+                    <% } %>
+</tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,13 @@
+const express = require('express');
+const app = express();
+const itemController = require('../controller/itemController');
+const router = express.Router();
+const multer = require('multer');
+const upload = multer({storage: multer.memoryStorage()});
+router.get('/',itemController.getall);
+router.get('/add',itemController.renderAddForm);
+router.post('/add',upload.single('img'),itemController.addItem);
+router.post('/delete/:id',itemController.deleteItem);
+router.get('/edit/:id',itemController.renderEditForm);
+router.post('/edit/:id',upload.single('img'),itemController.editItem);
+module.exports = router;

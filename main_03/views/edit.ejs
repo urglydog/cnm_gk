@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Sửa item</h2>
+    <a href="/">Quay về trang chủ</a>
+    <form action="/edit/<%= item.id%>" method="post" enctype="multipart/form-data">
+        <input type="hidden" value="<%= item.img%>" name="oldimg" >
+        <div><label for="">ID</label><input type="text" readonly value="<%= item.id%>" name="id"></div>
+        <div><label for="">Name</label><input type="text" required value="<%= item.name%>" name="name"></div>
+        <div>
+            <label for="">Ảnh hiện tại</label>
+            <img src="<%= item.img%>" alt="">
+            <label for="">Ảnh mới</label><input type="file"  value="<%= item.image%>" name="img" accept="image/*"></div>
+        <div><label for="">Status</label>
+            <select name="status" id="">    
+                <option value="">Chọn trạng thái</option>
+                <option value="VIP" <%= item.status=== 'VIP' ? 'selected': ''%>>VIP</option>
+                <option value="Normal" <%= item.status=== 'Normal' ? 'selected': ''%>>Normal</option>
+                <option value="VVIP" <%= item.status=== 'VVIP' ? 'selected': ''%>>VVIP</option>
+            </select>
+        </div>
+        <div>
+            <label for="">Quantity</label>
+            <input type="number" required value="<%= item.quantity%>" name="quantity">
+        </div>
+        <div><label for="">Price</label><input type="number" step="0.01" required value="<%= item.price%>" name="price"></div>
+        <div><label for="">Date</label><input type="date" required value="<%= item.date%>" name="date"></div>
+        <button type="submit">Cập nhật</button>
+    </form>
+</body>
+
+</html>
